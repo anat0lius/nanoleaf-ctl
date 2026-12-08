@@ -489,6 +489,7 @@ Panel {
             width: parent.width
             visible: !root.configured && root.pairMessage !== ""
             wrapMode: Text.WordWrap
+            textFormat: Text.PlainText
             text: root.pairMessage
             color: Color.accent
             font.pixelSize: Style.font.caption
@@ -560,6 +561,7 @@ Panel {
             spacing: Style.space(2)
 
             Text {
+              textFormat: Text.PlainText
               text: root.deviceName
               color: root.themeForeground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
@@ -1027,6 +1029,7 @@ Panel {
               accent: Color.accent
 
               Text {
+                textFormat: Text.PlainText
                 anchors.left: parent.left
                 anchors.leftMargin: Style.space(10)
                 anchors.right: musicIcon.visible ? musicIcon.left : parent.right
