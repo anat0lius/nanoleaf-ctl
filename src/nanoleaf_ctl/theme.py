@@ -261,6 +261,9 @@ def on_session_start(retries: int = 8, retry_interval: int = 2, once: bool = Fal
 def on_session_end() -> None:
     """Called on PC shutdown / logout / session end."""
     print("Session ending: turning off Nanoleaf (preserving user intent)...")
+    # The user manager (and XDG_RUNTIME_DIR) outlives a graphical logout, so clear the marker
+    # here or the next login's `session-start --once` is skipped and the lights stay off.
+    SESSION_MARKER_PATH.unlink(missing_ok=True)
     stop_mirror(restore_state=False)
     cancel_preview()
     try:
