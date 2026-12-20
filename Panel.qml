@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 Panel {
   id: root
@@ -70,7 +71,7 @@ Panel {
   property bool sessionEnabled: false
   property string themeName: ""
 
-  readonly property color themeForeground: (root.bar && root.bar.barForeground) ? root.bar.barForeground : Color.foreground
+  readonly property color themeForeground: (root.bar && root.bar.barForeground) ? root.bar.barForeground : Commons.Color.foreground
 
   readonly property string icon: {
     if (!isOnline) return "󰌶"
@@ -421,7 +422,7 @@ Panel {
     bar: root.bar
     text: root.icon
     active: root.isOn
-    activeColor: Color.accent
+    activeColor: Commons.Color.accent
     dimmed: !root.isOn
     slotSize: Style.bar.iconSlot
     tooltipText: !root.configured ? "Nanoleaf: Not set up" : root.isOnline
@@ -491,7 +492,7 @@ Panel {
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: root.pairMessage
-            color: Color.accent
+            color: Commons.Color.accent
             font.pixelSize: Style.font.caption
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
           }
@@ -583,7 +584,7 @@ Panel {
                 }
                 return (root.currentScene || "LIGHT ON").toUpperCase()
               }
-              color: root.isOn ? Color.accent : Qt.darker(root.themeForeground || Color.foreground, 1.4)
+              color: root.isOn ? Commons.Color.accent : Qt.darker(root.themeForeground || Commons.Color.foreground, 1.4)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -631,7 +632,7 @@ Panel {
 
               Text {
                 text: "󰐥"
-                color: root.sessionEnabled ? Color.accent : root.themeForeground
+                color: root.sessionEnabled ? Commons.Color.accent : root.themeForeground
                 font.pixelSize: Style.font.icon
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 anchors.verticalCenter: parent.verticalCenter
@@ -639,7 +640,7 @@ Panel {
 
               Text {
                 text: "Auto on/off"
-                color: root.sessionEnabled ? Color.accent : root.themeForeground
+                color: root.sessionEnabled ? Commons.Color.accent : root.themeForeground
                 font.pixelSize: Style.font.body
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.bold: root.sessionEnabled
@@ -697,7 +698,7 @@ Panel {
 
             Text {
               text: root.brightness + "%"
-              color: Qt.darker(root.themeForeground || Color.foreground, 1.3)
+              color: Qt.darker(root.themeForeground || Commons.Color.foreground, 1.3)
               font.pixelSize: Style.font.caption
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.bold: true
@@ -744,7 +745,7 @@ Panel {
 
             Text {
               text: "󰔏"
-              color: root.whiteActive ? Color.accent : root.themeForeground
+              color: root.whiteActive ? Commons.Color.accent : root.themeForeground
               font.pixelSize: Style.font.icon
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               anchors.verticalCenter: parent.verticalCenter
@@ -752,7 +753,7 @@ Panel {
 
             Text {
               text: "White Temperature"
-              color: root.whiteActive ? Color.accent : root.themeForeground
+              color: root.whiteActive ? Commons.Color.accent : root.themeForeground
               font.pixelSize: Style.font.body
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.bold: root.whiteActive
@@ -811,7 +812,7 @@ Panel {
 
                 Text {
                   text: "󰍹"
-                  color: root.isMirroring ? Color.accent : root.themeForeground
+                  color: root.isMirroring ? Commons.Color.accent : root.themeForeground
                   font.pixelSize: Style.font.icon
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   anchors.verticalCenter: parent.verticalCenter
@@ -819,7 +820,7 @@ Panel {
 
                 Text {
                   text: "Screen Mirror"
-                  color: root.isMirroring ? Color.accent : root.themeForeground
+                  color: root.isMirroring ? Commons.Color.accent : root.themeForeground
                   font.pixelSize: Style.font.body
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.bold: root.isMirroring
@@ -874,7 +875,7 @@ Panel {
                     radius: width / 2
                     color: "transparent"
                     border.width: 1
-                    border.color: radio.on ? Color.accent : root.themeForeground
+                    border.color: radio.on ? Commons.Color.accent : root.themeForeground
                     anchors.verticalCenter: parent.verticalCenter
 
                     Rectangle {
@@ -882,14 +883,14 @@ Panel {
                       width: parent.width - Style.space(6)
                       height: width
                       radius: width / 2
-                      color: Color.accent
+                      color: Commons.Color.accent
                       visible: radio.on
                     }
                   }
 
                   Text {
                     text: radio.modelData
-                    color: radio.on ? Color.accent : root.themeForeground
+                    color: radio.on ? Commons.Color.accent : root.themeForeground
                     font.pixelSize: Style.font.caption
                     font.family: root.bar ? root.bar.fontFamily : Style.font.family
                     font.bold: radio.on
@@ -928,7 +929,7 @@ Panel {
 
               Text {
                 text: "󰏘"
-                color: root.themeActive ? Color.accent : root.themeForeground
+                color: root.themeActive ? Commons.Color.accent : root.themeForeground
                 font.pixelSize: Style.font.icon
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 anchors.verticalCenter: parent.verticalCenter
@@ -936,7 +937,7 @@ Panel {
 
               Text {
                 text: "Theme Sync"
-                color: root.themeActive ? Color.accent : root.themeForeground
+                color: root.themeActive ? Commons.Color.accent : root.themeForeground
                 font.pixelSize: Style.font.body
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.bold: root.themeActive
@@ -952,7 +953,7 @@ Panel {
             Text {
               anchors.verticalCenter: parent.verticalCenter
               text: root.isThemeSynced ? "Locked" : ""
-              color: root.isThemeSynced ? Color.accent : Qt.darker(root.themeForeground || Color.foreground, 1.4)
+              color: root.isThemeSynced ? Commons.Color.accent : Qt.darker(root.themeForeground || Commons.Color.foreground, 1.4)
               font.pixelSize: Style.font.caption
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.bold: root.isThemeSynced
@@ -988,7 +989,7 @@ Panel {
 
             Text {
               text: "󰸉"
-              color: root.sceneActive ? Color.accent : root.themeForeground
+              color: root.sceneActive ? Commons.Color.accent : root.themeForeground
               font.pixelSize: Style.font.icon
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               anchors.verticalCenter: parent.verticalCenter
@@ -996,7 +997,7 @@ Panel {
 
             Text {
               text: "Scenes"
-              color: root.sceneActive ? Color.accent : root.themeForeground
+              color: root.sceneActive ? Commons.Color.accent : root.themeForeground
               font.pixelSize: Style.font.body
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.bold: root.sceneActive
@@ -1026,7 +1027,7 @@ Panel {
               height: Style.space(24)
               current: modelData === root.currentScene
               foreground: root.themeForeground
-              accent: Color.accent
+              accent: Commons.Color.accent
 
               Text {
                 textFormat: Text.PlainText
