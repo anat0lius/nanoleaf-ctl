@@ -89,21 +89,6 @@ nanoleaf-ctl session-service enable # on at login, off at logout (systemd user u
 Every command that takes over the lights (scene, ct, mirror, theme sync) cancels the others, so only one
 mode is active at a time.
 
-### Auto mirror
-
-With `mirror auto` (or Screen Mirror set to Auto in the widget), a fullscreen window that is playing audio
-starts the mirror on its display, and the lights go back to what they were doing when it leaves fullscreen.
-Pausing doesn't stop it. It replaces an always-on mirror, `mirror start` replaces it in turn, and `mirror stop`
-turns either one off. Silent windows don't count, so a muted game or video needs `mirror start`. A browser counts as one window, so
-music in a background tab makes any fullscreen page count. It stays out of your way: lights you turned off
-stay off, and choosing a scene, a white temperature or a palette mid-game sticks. The watcher needs Hyprland, and starts again with the widget or `session-start`.
-
-### Palette sync
-
-`theme-sync` locks the lights to a flowing animation of the colors you pass. `theme-change` is meant to be
-called by whatever changes your palette (a theme switcher, a script): if the lock is on it re-syncs to the
-new colors, otherwise it previews them for 2 seconds and restores whatever the lights were doing.
-
 ## Configuration
 
 The plugin changes nothing on your system until you ask: `pair` writes the config below, and the systemd
